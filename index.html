@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noctis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #0d1b2a 25%, #1b0a2e 50%, #0a1a2a 75%, #0a0a1a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Estrellas de fondo */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 0.9;
+            }
+        }
+
+        /* Contenedor principal */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 700px;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(20, 10, 35, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(180, 140, 255, 0.25);
+            border-radius: 24px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 80px rgba(130, 80, 220, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(160, 100, 255, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            animation: rotateGlow 20s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Logo / Poké Ball */
+        .pokeball-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            filter: drop-shadow(0 0 25px rgba(180, 120, 255, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .pokeball {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .pokeball-top {
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(180deg, #c0392b 0%, #8b1a1a 100%);
+            border-radius: 100px 100px 0 0;
+            border: 3px solid #1a1a2e;
+            border-bottom: 3px solid #1a1a2e;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .pokeball-top::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            width: 30px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        .pokeball-bottom {
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(180deg, #f5f5f5 0%, #c0c0c0 100%);
+            border-radius: 0 0 100px 100px;
+            border: 3px solid #1a1a2e;
+            border-top: 3px solid #1a1a2e;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .pokeball-bottom::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            width: 30px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .pokeball-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle at 40% 40%, #f0f0f0, #b0b0b0);
+            border-radius: 50%;
+            border: 4px solid #1a1a2e;
+            z-index: 2;
+            box-shadow: 0 0 15px rgba(200, 180, 255, 0.7), inset 0 0 5px rgba(255, 255, 255, 0.5);
+            animation: pulseCenter 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseCenter {
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(200, 180, 255, 0.7), inset 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(200, 150, 255, 0.95), 0 0 50px rgba(180, 120, 255, 0.6), inset 0 0 8px rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        .pokeball-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #1a1a2e;
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        /* Título */
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(180deg, #e8d5ff 0%, #b380ff 40%, #7b4fbf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            filter: drop-shadow(0 0 18px rgba(160, 100, 255, 0.5));
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #b0a0cc;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #a070e0, transparent);
+            margin: 0 auto 25px;
+            border-radius: 2px;
+        }
+
+        /* Texto */
+        .info-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #c8c0dd;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .highlight {
+            color: #c9a0ff;
+            font-weight: 600;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0 25px;
+        }
+
+        .feature-tag {
+            background: rgba(140, 100, 210, 0.15);
+            border: 1px solid rgba(160, 120, 230, 0.35);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            color: #d5c5f5;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-tag:hover {
+            background: rgba(160, 120, 230, 0.3);
+            border-color: rgba(200, 160, 255, 0.7);
+            box-shadow: 0 0 20px rgba(150, 100, 220, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Botón */
+        .join-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 14px 45px;
+            background: linear-gradient(135deg, #6b3fa0 0%, #4a2080 50%, #6b3fa0 100%);
+            background-size: 200% 200%;
+            color: #f0e8ff;
+            text-decoration: none;
+            border-radius: 35px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(200, 160, 255, 0.5);
+            box-shadow: 0 8px 30px rgba(90, 30, 160, 0.5), 0 0 40px rgba(130, 70, 210, 0.25);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .join-button:hover {
+            background-position: right center;
+            box-shadow: 0 10px 40px rgba(110, 40, 190, 0.7), 0 0 70px rgba(160, 90, 240, 0.4);
+            transform: translateY(-3px);
+            border-color: rgba(220, 180, 255, 0.8);
+            color: #ffffff;
+        }
+
+        .join-button:active {
+            transform: scale(0.96);
+            box-shadow: 0 5px 20px rgba(90, 30, 160, 0.5);
+        }
+
+        /* Pie */
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.78rem;
+            color: #7b6b99;
+            letter-spacing: 1px;
+        }
+
+        .small-icon {
+            display: inline-block;
+            margin: 0 3px;
+            animation: bounceSmall 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceSmall {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+                border-radius: 18px;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+                letter-spacing: 2px;
+            }
+
+            .pokeball-container {
+                width: 75px;
+                height: 75px;
+            }
+
+            .join-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .feature-tag {
+                padding: 6px 14px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrellas generadas por JS -->
+    <div class="stars" id="starsContainer"></div>
+
+    <div class="main-container">
+        <div class="card">
+            <!-- Poké Ball animada -->
+            <div class="pokeball-container">
+                <div class="pokeball">
+                    <div class="pokeball-top"></div>
+                    <div class="pokeball-bottom"></div>
+                    <div class="pokeball-line"></div>
+                    <div class="pokeball-center"></div>
+                </div>
+            </div>
+
+            <!-- Nombre del clan -->
+            <h1>Noctis</h1>
+            <p class="subtitle">Clan Pokémon</p>
+            <div class="divider"></div>
+
+            <!-- Descripción -->
+            <p class="info-text">
+                Bienvenido a <span class="highlight">Noctis</span>, un clan forjado en la penumbra
+                donde entrenadores de élite unen fuerzas. Domina el competitivo, completa la Pokédex,
+                brilla en los torneos y conquista cada rincón del mundo Pokémon junto a una hermandad
+                que nunca descansa.
+            </p>
+            <p class="info-text">
+                Si buscas <span class="highlight">compañerismo</span>, estrategia y noches de aventura,
+                este es tu lugar.
+            </p>
+
+            <!-- Características / tags -->
+            <div class="features">
+                <span class="feature-tag">⚔️ Torneos</span>
+                <span class="feature-tag">🌙 Shiny Hunting</span>
+                <span class="feature-tag">🏆 Competitivo</span>
+                <span class="feature-tag">🎓 Tutorías</span>
+                <span class="feature-tag">💎 Eventos</span>
+            </div>
+
+            <!-- Botón de unirse -->
+            <a href="https://chat.whatsapp.com/IYpt2KNwJS09CISMtcapY6" class="join-button">
+                Unirse al Clan
+            </a>
+
+            <p class="footer-note">
+                <span class="small-icon">✨</span> La noche nos une • Noctis te espera
+                <span class="small-icon">✨</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Generar estrellas dinámicamente
+        const starsContainer = document.getElementById('starsContainer');
+        const numberOfStars = 80;
+
+        for (let i = 0; i < numberOfStars; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 2.5 + 0.8;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 1.5) + 's');
+            star.style.animationDelay = Math.random() * 4 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
