@@ -68,7 +68,7 @@
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(180, 140, 255, 0.25);
             border-radius: 24px;
-            padding: 40px 30px;
+            padding: 35px 25px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 80px rgba(130, 80, 220, 0.15);
             text-align: center;
             position: relative;
@@ -94,9 +94,9 @@
 
         .pokeball-container {
             position: relative;
-            width: 90px;
-            height: 90px;
-            margin: 0 auto 20px;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 18px;
             filter: drop-shadow(0 0 25px rgba(180, 120, 255, 0.5));
             animation: float 3s ease-in-out infinite;
         }
@@ -106,11 +106,7 @@
             50% { transform: translateY(-10px); }
         }
 
-        .pokeball {
-            width: 100%;
-            height: 100%;
-            position: relative;
-        }
+        .pokeball { width: 100%; height: 100%; position: relative; }
 
         .pokeball-top {
             width: 100%;
@@ -127,10 +123,10 @@
         .pokeball-top::after {
             content: '';
             position: absolute;
-            top: 12px;
-            left: 18px;
-            width: 25px;
-            height: 12px;
+            top: 10px;
+            left: 15px;
+            width: 22px;
+            height: 10px;
             background: rgba(255, 255, 255, 0.15);
             border-radius: 50%;
         }
@@ -150,10 +146,10 @@
         .pokeball-bottom::after {
             content: '';
             position: absolute;
-            bottom: 12px;
-            left: 18px;
-            width: 25px;
-            height: 12px;
+            bottom: 10px;
+            left: 15px;
+            width: 22px;
+            height: 10px;
             background: rgba(255, 255, 255, 0.2);
             border-radius: 50%;
         }
@@ -163,8 +159,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             background: radial-gradient(circle at 40% 40%, #f0f0f0, #b0b0b0);
             border-radius: 50%;
             border: 3px solid #1a1a2e;
@@ -190,7 +186,7 @@
         }
 
         h1 {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 800;
             letter-spacing: 4px;
             background: linear-gradient(180deg, #e8d5ff 0%, #b380ff 40%, #7b4fbf 100%);
@@ -212,70 +208,102 @@
         }
 
         .divider {
-            width: 70px;
+            width: 60px;
             height: 2px;
             background: linear-gradient(90deg, transparent, #a070e0, transparent);
-            margin: 0 auto 20px;
-            border-radius: 2px;
+            margin: 0 auto 18px;
         }
 
         .info-text {
-            font-size: 1rem;
-            line-height: 1.7;
+            font-size: 0.95rem;
+            line-height: 1.6;
             color: #c8c0dd;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .highlight {
-            color: #c9a0ff;
-            font-weight: 600;
-        }
+        .highlight { color: #c9a0ff; font-weight: 600; }
 
-        /* Secciones */
         .login-section { display: block; }
-        .welcome-section { display: none; }
+        .panel-section { display: none; }
+        .bank-section { display: none; }
+
+        .welcome-name {
+            font-size: 1.4rem;
+            color: #c9a0ff;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(160, 100, 255, 0.6);
+            margin: 5px 0;
+        }
 
         .input-group {
-            margin: 18px 0;
+            margin: 12px 0;
+            text-align: left;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .input-group input {
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: #b0a0cc;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .input-group input,
+        .input-group textarea {
             width: 100%;
-            max-width: 300px;
-            padding: 13px 18px;
+            padding: 12px 16px;
             background: rgba(30, 15, 50, 0.7);
             border: 1px solid rgba(160, 120, 230, 0.4);
-            border-radius: 30px;
+            border-radius: 15px;
             color: #e0d5ff;
-            font-size: 1rem;
+            font-size: 0.95rem;
             outline: none;
             transition: all 0.3s ease;
-            text-align: center;
-            letter-spacing: 1px;
+            font-family: inherit;
+            resize: none;
         }
 
-        .input-group input:focus {
+        .input-group input:focus,
+        .input-group textarea:focus {
             border-color: rgba(200, 160, 255, 0.8);
-            box-shadow: 0 0 25px rgba(140, 80, 220, 0.3);
+            box-shadow: 0 0 20px rgba(140, 80, 220, 0.3);
         }
 
-        .input-group input::placeholder {
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
             color: #7b6b99;
         }
 
         .error-message {
             color: #ff6b6b;
             font-size: 0.8rem;
-            margin-top: 6px;
+            margin-top: 5px;
             display: none;
+            text-align: center;
         }
 
-        .welcome-name {
-            font-size: 1.6rem;
-            color: #c9a0ff;
-            font-weight: 700;
-            text-shadow: 0 0 20px rgba(160, 100, 255, 0.6);
-            margin: 8px 0;
+        .success-message {
+            color: #6bff8e;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+            text-align: center;
+        }
+
+        .copied-message {
+            background: rgba(107, 255, 142, 0.15);
+            border: 1px solid rgba(107, 255, 142, 0.4);
+            padding: 10px 18px;
+            border-radius: 15px;
+            color: #6bff8e;
+            font-size: 0.85rem;
+            margin: 12px auto;
+            max-width: 320px;
+            display: none;
         }
 
         .features {
@@ -283,7 +311,7 @@
             flex-wrap: wrap;
             gap: 10px;
             justify-content: center;
-            margin: 18px 0 22px;
+            margin: 15px 0 20px;
         }
 
         .feature-tag {
@@ -293,19 +321,17 @@
             border-radius: 25px;
             font-size: 0.8rem;
             color: #d5c5f5;
-            letter-spacing: 0.5px;
         }
 
-        /* Botones */
         .btn {
             display: inline-block;
-            padding: 13px 40px;
+            padding: 13px 35px;
             background: linear-gradient(135deg, #6b3fa0 0%, #4a2080 50%, #6b3fa0 100%);
             background-size: 200% 200%;
             color: #f0e8ff;
             border: 1px solid rgba(200, 160, 255, 0.5);
             border-radius: 35px;
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -313,6 +339,8 @@
             cursor: pointer;
             box-shadow: 0 8px 30px rgba(90, 30, 160, 0.5);
             transition: all 0.3s ease;
+            margin: 6px;
+            border: none;
         }
 
         .btn:hover {
@@ -322,15 +350,43 @@
             color: #fff;
         }
 
-        .btn:active {
-            transform: scale(0.96);
+        .btn:active { transform: scale(0.96); }
+
+        .btn-bank {
+            background: linear-gradient(135deg, #c9a020 0%, #8b6910 50%, #c9a020 100%);
+            border-color: rgba(220, 180, 80, 0.5);
+            box-shadow: 0 8px 30px rgba(120, 80, 10, 0.5);
+        }
+
+        .btn-bank:hover {
+            box-shadow: 0 10px 40px rgba(160, 100, 20, 0.7);
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #20a039 0%, #106b20 50%, #20a039 100%);
+            box-shadow: 0 8px 30px rgba(10, 80, 20, 0.5);
+            font-size: 0.9rem;
+            padding: 11px 25px;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 50%, #25D366 100%);
+            box-shadow: 0 8px 30px rgba(10, 80, 40, 0.5);
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid rgba(160, 120, 230, 0.4);
+            box-shadow: none;
+            font-size: 0.85rem;
+            padding: 10px 25px;
         }
 
         .logout-link {
             color: #9b8ac4;
             font-size: 0.8rem;
             cursor: pointer;
-            margin-top: 14px;
+            margin-top: 12px;
             display: inline-block;
             text-decoration: underline;
         }
@@ -338,18 +394,34 @@
         .logout-link:hover { color: #c9a0ff; }
 
         .footer-note {
-            margin-top: 22px;
+            margin-top: 20px;
             font-size: 0.75rem;
             color: #7b6b99;
             letter-spacing: 1px;
         }
 
+        .bank-icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+        .mensaje-box {
+            background: rgba(30, 15, 50, 0.8);
+            border: 1px solid rgba(160, 120, 230, 0.5);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px auto;
+            max-width: 320px;
+            text-align: left;
+            color: #e0d5ff;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
         @media (max-width: 500px) {
-            .card { padding: 30px 18px; }
-            h1 { font-size: 2.2rem; }
-            .pokeball-container { width: 70px; height: 70px; }
-            .btn { padding: 11px 28px; font-size: 0.9rem; }
-            .input-group input { max-width: 250px; }
+            .card { padding: 25px 16px; }
+            h1 { font-size: 2rem; }
+            .pokeball-container { width: 65px; height: 65px; }
+            .btn { padding: 11px 22px; font-size: 0.85rem; margin: 4px; }
         }
     </style>
 </head>
@@ -371,56 +443,82 @@
             <p class="subtitle">Clan Pokémon</p>
             <div class="divider"></div>
 
-            <!-- ===== SECCIÓN INICIO DE SESIÓN ===== -->
+            <!-- ===== LOGIN ===== -->
             <div id="loginSection" class="login-section">
                 <p class="info-text">
                     Ingresa tu <span class="highlight">nombre de usuario de PokeMMO</span>
-                    para acceder al clan.
                 </p>
-
                 <div class="input-group">
                     <input type="text" id="usernameInput" placeholder="Usuario PokeMMO" maxlength="20" autocomplete="off">
                 </div>
                 <p class="error-message" id="errorMessage"></p>
-
                 <button class="btn" onclick="ingresar()">Entrar al Clan</button>
             </div>
 
-            <!-- ===== SECCIÓN BIENVENIDA ===== -->
-            <div id="welcomeSection" class="welcome-section">
-                <p class="info-text">
-                    Bienvenido al clan,
-                </p>
-                <span class="welcome-name" id="welcomeName"></span>
-
-                <p class="info-text">
-                    Eres parte de <span class="highlight">Noctis</span>.
-                </p>
+            <!-- ===== PANEL ===== -->
+            <div id="panelSection" class="panel-section">
+                <p class="info-text">Bienvenido, <span class="welcome-name" id="welcomeName"></span></p>
+                <p class="info-text">Eres parte de <span class="highlight">Noctis</span></p>
 
                 <div class="features">
                     <span class="feature-tag">⚔️ Torneos</span>
                     <span class="feature-tag">🌙 Shiny Hunting</span>
                     <span class="feature-tag">🏆 Competitivo</span>
-                    <span class="feature-tag">🎓 Tutorías</span>
-                    <span class="feature-tag">💎 Eventos</span>
                 </div>
 
                 <a href="https://chat.whatsapp.com/IYpt2KNwJS09CISMtcapY6" class="btn" target="_blank">
-                    Unirse al Clan
+                    💬 Unirse al Clan
                 </a>
-
+                <br>
+                <button class="btn btn-bank" onclick="abrirBanco()">
+                    💰 Solicitar Préstamo
+                </button>
                 <br>
                 <span class="logout-link" onclick="cerrarSesion()">← Cambiar de usuario</span>
             </div>
 
-            <p class="footer-note">
-                ✨ La noche nos une • Noctis te espera ✨
-            </p>
+            <!-- ===== BANCO ===== -->
+            <div id="bankSection" class="bank-section">
+                <div class="bank-icon">💰</div>
+                <p class="info-text"><span class="highlight">Solicitud de Préstamo</span></p>
+
+                <div class="input-group">
+                    <label>Cantidad de monedas</label>
+                    <input type="number" id="cantidadInput" placeholder="Ej: 500000" min="1">
+                </div>
+
+                <div class="input-group">
+                    <label>Motivo (opcional)</label>
+                    <textarea id="motivoInput" placeholder="Ej: Para comprar un Pokémon" rows="2"></textarea>
+                </div>
+
+                <p class="error-message" id="bankError"></p>
+
+                <button class="btn btn-bank" onclick="generarMensaje()">
+                    ✍️ Generar Mensaje
+                </button>
+
+                <!-- Mensaje generado -->
+                <div class="mensaje-box" id="mensajeBox" style="display: none;"></div>
+                <p class="copied-message" id="copiedMessage">✅ ¡Mensaje copiado! Ahora pégalo en el grupo.</p>
+
+                <button class="btn btn-copy" id="btnCopiar" style="display: none;" onclick="copiarMensaje()">
+                    📋 Copiar Mensaje
+                </button>
+
+                <a class="btn btn-whatsapp" id="btnWhatsApp" style="display: none;" href="https://chat.whatsapp.com/KJ9TvGOHnwQLUNDtKxKLaJ" target="_blank">
+                    💬 Ir al Grupo y Pegar
+                </a>
+
+                <br>
+                <button class="btn btn-back" onclick="volverPanel()">← Volver</button>
+            </div>
+
+            <p class="footer-note">✨ La noche nos une • Noctis te espera ✨</p>
         </div>
     </div>
 
     <script>
-        // Estrellas de fondo
         const starsContainer = document.getElementById('starsContainer');
         for (let i = 0; i < 80; i++) {
             const star = document.createElement('div');
@@ -435,22 +533,31 @@
             starsContainer.appendChild(star);
         }
 
-        // Elementos
         const loginSection = document.getElementById('loginSection');
-        const welcomeSection = document.getElementById('welcomeSection');
+        const panelSection = document.getElementById('panelSection');
+        const bankSection = document.getElementById('bankSection');
         const usernameInput = document.getElementById('usernameInput');
         const errorMessage = document.getElementById('errorMessage');
+        const bankError = document.getElementById('bankError');
         const welcomeName = document.getElementById('welcomeName');
+        const cantidadInput = document.getElementById('cantidadInput');
+        const motivoInput = document.getElementById('motivoInput');
+        const mensajeBox = document.getElementById('mensajeBox');
+        const copiedMessage = document.getElementById('copiedMessage');
+        const btnCopiar = document.getElementById('btnCopiar');
+        const btnWhatsApp = document.getElementById('btnWhatsApp');
 
-        // Verificar si ya inició sesión antes
+        let nombreUsuario = '';
+        let mensajeGenerado = '';
+
         window.addEventListener('DOMContentLoaded', () => {
             const savedUser = localStorage.getItem('noctis_user');
             if (savedUser) {
-                mostrarBienvenida(savedUser);
+                nombreUsuario = savedUser;
+                mostrarPanel();
             }
         });
 
-        // Permitir Enter
         usernameInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') ingresar();
         });
@@ -458,50 +565,125 @@
         function ingresar() {
             const nombre = usernameInput.value.trim();
             errorMessage.style.display = 'none';
+            if (!nombre) { errorMessage.textContent = 'Escribe tu nombre'; errorMessage.style.display = 'block'; return; }
+            if (nombre.length < 3) { errorMessage.textContent = 'Mínimo 3 caracteres'; errorMessage.style.display = 'block'; return; }
+            if (!/^[a-zA-Z0-9_]+$/.test(nombre)) { errorMessage.textContent = 'Solo letras, números y guiones bajos'; errorMessage.style.display = 'block'; return; }
 
-            if (!nombre) {
-                errorMessage.textContent = 'Escribe tu nombre de usuario';
-                errorMessage.style.display = 'block';
-                return;
-            }
-
-            if (nombre.length < 3) {
-                errorMessage.textContent = 'Mínimo 3 caracteres';
-                errorMessage.style.display = 'block';
-                return;
-            }
-
-            if (nombre.length > 20) {
-                errorMessage.textContent = 'Máximo 20 caracteres';
-                errorMessage.style.display = 'block';
-                return;
-            }
-
-            if (!/^[a-zA-Z0-9_]+$/.test(nombre)) {
-                errorMessage.textContent = 'Solo letras, números y guiones bajos';
-                errorMessage.style.display = 'block';
-                return;
-            }
-
-            // Guardar y mostrar
+            nombreUsuario = nombre;
             localStorage.setItem('noctis_user', nombre);
-            mostrarBienvenida(nombre);
+            mostrarPanel();
         }
 
-        function mostrarBienvenida(nombre) {
+        function mostrarPanel() {
             loginSection.style.display = 'none';
-            welcomeSection.style.display = 'block';
-            welcomeName.textContent = nombre;
+            panelSection.style.display = 'block';
+            bankSection.style.display = 'none';
+            welcomeName.textContent = nombreUsuario;
             errorMessage.style.display = 'none';
             usernameInput.value = '';
+        }
+
+        function abrirBanco() {
+            panelSection.style.display = 'none';
+            bankSection.style.display = 'block';
+            cantidadInput.value = '';
+            motivoInput.value = '';
+            bankError.style.display = 'none';
+            mensajeBox.style.display = 'none';
+            copiedMessage.style.display = 'none';
+            btnCopiar.style.display = 'none';
+            btnWhatsApp.style.display = 'none';
+        }
+
+        function volverPanel() {
+            bankSection.style.display = 'none';
+            panelSection.style.display = 'block';
+        }
+
+        function generarMensaje() {
+            const cantidad = cantidadInput.value.trim();
+            const motivo = motivoInput.value.trim();
+            bankError.style.display = 'none';
+
+            if (!cantidad || parseInt(cantidad) < 1) {
+                bankError.textContent = 'Ingresa una cantidad válida';
+                bankError.style.display = 'block';
+                return;
+            }
+
+            mensajeGenerado = `💰 *SOLICITUD DE PRÉSTAMO - NOCTIS* 💰\n\n👤 *Usuario:* ${nombreUsuario}\n🪙 *Cantidad:* ${Number(cantidad).toLocaleString()} monedas`;
+            if (motivo) mensajeGenerado += `\n📝 *Motivo:* ${motivo}`;
+
+            mensajeBox.textContent = mensajeGenerado;
+            mensajeBox.style.display = 'block';
+            copiedMessage.style.display = 'none';
+            btnCopiar.style.display = 'inline-block';
+            btnWhatsApp.style.display = 'inline-block';
+        }
+
+        // ============================================
+        // FUNCIÓN DE COPIAR (FUNCIONA 100% EN MÓVIL)
+        // ============================================
+        function copiarMensaje() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(mensajeGenerado).then(() => {
+                    mostrarConfirmacion();
+                }).catch(() => {
+                    copiarFallback();
+                });
+            } else {
+                copiarFallback();
+            }
+        }
+
+        function copiarFallback() {
+            const textarea = document.createElement('textarea');
+            textarea.value = mensajeGenerado;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            textarea.style.top = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                mostrarConfirmacion();
+            } catch (err) {
+                mensajeBox.focus();
+                const range = document.createRange();
+                range.selectNodeContents(mensajeBox);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                copiedMessage.textContent = '📋 Mensaje seleccionado. Copia manualmente.';
+                copiedMessage.style.display = 'block';
+                setTimeout(() => { copiedMessage.style.display = 'none'; }, 4000);
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        function mostrarConfirmacion() {
+            copiedMessage.textContent = '✅ ¡Mensaje copiado! Ahora ve al grupo y pégalo.';
+            copiedMessage.style.display = 'block';
+            btnCopiar.textContent = '✅ Copiado';
+            btnCopiar.style.background = 'linear-gradient(135deg, #20a039 0%, #106b20 50%, #20a039 100%)';
+            
+            setTimeout(() => {
+                copiedMessage.style.display = 'none';
+                btnCopiar.textContent = '📋 Copiar Mensaje';
+                btnCopiar.style.background = '';
+            }, 3000);
         }
 
         function cerrarSesion() {
             localStorage.removeItem('noctis_user');
+            nombreUsuario = '';
             loginSection.style.display = 'block';
-            welcomeSection.style.display = 'none';
+            panelSection.style.display = 'none';
+            bankSection.style.display = 'none';
             usernameInput.value = '';
-            errorMessage.style.display = 'none';
         }
     </script>
 </body>
